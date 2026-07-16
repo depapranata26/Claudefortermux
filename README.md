@@ -71,6 +71,34 @@ claude --update-now
 
 Wrapper menyimpan rilis sebelumnya sehingga dapat kembali memakai versi yang masih berfungsi apabila rilis terbaru bermasalah dengan filter syscall Android.
 
+## Freemodel untuk Claude Code
+
+Freemodel menyediakan route khusus Anthropic untuk Claude Code. Jangan gunakan endpoint OpenAI `https://api.freemodel.dev/v1`, karena endpoint tersebut tidak memiliki API Anthropic `/v1/messages`.
+
+Tambahkan konfigurasi berikut ke `~/.bashrc`, lalu ganti `YOUR_API_KEY` dengan API key Freemodel Anda:
+
+```sh
+export ANTHROPIC_API_KEY="YOUR_API_KEY"
+export ANTHROPIC_BASE_URL="https://cc.freemodel.dev"
+export ANTHROPIC_MODEL="claude-sonnet-4-6"
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
+```
+
+Aktifkan konfigurasi pada shell saat ini dan jalankan Claude:
+
+```sh
+source ~/.bashrc
+claude
+```
+
+Periksa koneksi dengan:
+
+```sh
+claude -p --model claude-sonnet-4-6 "Balas tepat: PING"
+```
+
+Jangan menaruh API key di repository, `CLAUDE.md`, tangkapan layar, atau file konfigurasi proyek yang ikut di-commit.
+
 ## Migrasi dari Instalasi npm
 
 Jika sebelumnya memasang Claude Code dengan `npm install -g @anthropic-ai/claude-code`, gunakan skrip migrasi berikut dari folder repository:
