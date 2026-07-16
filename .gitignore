@@ -1,0 +1,7 @@
+# Claude Code user data and downloaded release binaries
+.claude/
+.claude.json
+.local/
+
+# Temporary files created by the installer
+*.tmp
